@@ -62,6 +62,11 @@ def encrypt_playfair(text, key):
         pos1 = find_char_position(matrix, pair[0])
         pos2 = find_char_position(matrix, pair[1])
         
+        # Check if characters are found in matrix
+        if pos1 is None or pos2 is None:
+            print(f"Warning: Character not found in matrix for pair '{pair}'")
+            continue
+        
         if pos1.x == pos2.x:  # Same row - move right
             new_pos1 = char_location(pos1.x, (pos1.y + 1) % 5)
             new_pos2 = char_location(pos2.x, (pos2.y + 1) % 5)
@@ -85,6 +90,11 @@ def decrypt_playfair(text, key):
     for pair in pairs:
         pos1 = find_char_position(matrix, pair[0])
         pos2 = find_char_position(matrix, pair[1])
+        
+        # Check if characters are found in matrix
+        if pos1 is None or pos2 is None:
+            print(f"Warning: Character not found in matrix for pair '{pair}'")
+            continue
         
         if pos1.x == pos2.x:  # Same row - move left
             new_pos1 = char_location(pos1.x, (pos1.y - 1) % 5)
