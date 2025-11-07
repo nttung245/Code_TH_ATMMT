@@ -79,7 +79,7 @@ def normalize_csv(path: Path, backup: bool = True):
 
 
 if __name__ == '__main__':
-    p = Path('2grams_english_chars.csv')
+    p = Path('english_trigrams.csv')
     if not p.exists():
         print(f"File not found: {p}")
     else:

@@ -13,6 +13,7 @@ CIPHERTEXT_FILE = 'Bai2_ciphertext_input.txt'
 OUTPUT_FILE = 'Bai2_plaintext_output.txt'
 BIGRAM_FILE = '2grams_english_chars.csv' # Dùng bigram ký tự (nhỏ nhưng phù hợp)
 UNIGRAM_FILE = '1grams_english_chars.csv' # Dùng unigram ký tự
+TRIGRAM_FILE = 'english_trigrams.csv' # Dùng trigram để tăng độ chính xác
 
 # Tham số Simulated Annealing (Cân bằng tốc độ và chất lượng)
 TEMP_INITIAL = 20.0 # Nhiệt độ ban đầu (tăng để khám phá tốt hơn)
@@ -150,9 +151,9 @@ def decrypt(ciphertext, mapping):
 
 # --- 6. Hàm Điểm số (Scoring Function) ---
 
-def score_plaintext(plaintext, bigram_scores):
+def score_plaintext(plaintext, bigram_scores, trigram_scores=None):
     """
-    Tính tổng Log-Likelihood của các Bigram trong plaintext với cải thiện.
+    Tính tổng Log-Likelihood của các Bigram và Trigram trong plaintext với cải thiện.
     """
     score = 0.0
     
@@ -162,32 +163,49 @@ def score_plaintext(plaintext, bigram_scores):
     if len(clean_chars) < 2:
         return -1000000.0 # Điểm rất thấp nếu văn bản quá ngắn
 
-    # 2. Tính score với penalty mạnh hơn cho bigram không phổ biến
+    # 2. Tính score từ Bigrams
+    bigram_score = 0.0
     for i in range(len(clean_chars) - 1):
         bigram = clean_chars[i] + clean_chars[i+1]
         if bigram in bigram_scores:
-            score += bigram_scores[bigram]
+            bigram_score += bigram_scores[bigram]
         else:
-            score -= 8.0  # Giảm penalty cho bigram không tồn tại (từ 15.0 xuống 8.0)
-        
-    # 3. Bonus cho các bigram phổ biến
-    bigram_count = len(clean_chars) - 1
-    if bigram_count > 0:
-        score = score / bigram_count * 100  # Normalize và scale up
+            bigram_score -= 8.0  # Penalty cho bigram không tồn tại
+    
+    # 3. Tính score từ Trigrams (nếu có)
+    trigram_score = 0.0
+    if trigram_scores and len(clean_chars) >= 3:
+        for i in range(len(clean_chars) - 2):
+            trigram = clean_chars[i] + clean_chars[i+1] + clean_chars[i+2]
+            if trigram in trigram_scores:
+                trigram_score += trigram_scores[trigram]
+            else:
+                trigram_score -= 5.0  # Penalty nhỏ hơn cho trigram không tồn tại
+    
+    # 4. Kết hợp điểm số (weight trigram cao hơn vì có thông tin ngữ cảnh tốt hơn)
+    bigram_count = max(1, len(clean_chars) - 1)
+    trigram_count = max(1, len(clean_chars) - 2) if len(clean_chars) >= 3 else 1
+    
+    # Normalize scores
+    normalized_bigram = (bigram_score / bigram_count) * 100
+    normalized_trigram = (trigram_score / trigram_count) * 200 if trigram_scores else 0
+    
+    # Kết hợp với weight: 40% bigram + 60% trigram
+    score = 0.4 * normalized_bigram + 0.6 * normalized_trigram
         
     return score
 
 # --- 7. Thuật toán Tối ưu hóa chính: Simulated Annealing ---
 
-def simulated_annealing(ciphertext, bigram_scores, initial_mapping):
+def simulated_annealing(ciphertext, bigram_scores, initial_mapping, trigram_scores=None):
     """
-    Tìm kiếm ánh xạ tối ưu bằng thuật toán Simulated Annealing.
+    Tìm kiếm ánh xạ tối ưu bằng thuật toán Simulated Annealing với hỗ trợ trigram.
     """
     print("Bắt đầu Simulated Annealing...")
     
     M_current = initial_mapping
     P_current = decrypt(ciphertext, M_current)
-    S_current = score_plaintext(P_current, bigram_scores)
+    S_current = score_plaintext(P_current, bigram_scores, trigram_scores)
     
     M_best = M_current
     S_best = S_current
@@ -216,7 +234,7 @@ def simulated_annealing(ciphertext, bigram_scores, initial_mapping):
             
             # 2. Tính điểm lân cận
             P_neighbor = decrypt(ciphertext, M_neighbor)
-            S_neighbor = score_plaintext(P_neighbor, bigram_scores)
+            S_neighbor = score_plaintext(P_neighbor, bigram_scores, trigram_scores)
             
             # 3. Quyết định chấp nhận
             delta_S = S_neighbor - S_current
@@ -276,10 +294,13 @@ def main():
     # BƯỚC 1: Chuẩn bị Dữ liệu N-gram
     bigram_scores = load_and_process_ngrams(BIGRAM_FILE, 2)
     unigram_scores = load_and_process_ngrams(UNIGRAM_FILE, 1)
+    trigram_scores = load_and_process_ngrams(TRIGRAM_FILE, 3)
 
     if not bigram_scores or not unigram_scores:
         print("Lỗi: Không đủ dữ liệu N-gram để tiếp tục. Hãy kiểm tra các file CSV.")
         return
+    
+    print(f"Đã tải: {len(trigram_scores)} trigrams để tăng độ chính xác.")
 
     # BƯỚC 2: Chuẩn bị Ciphertext
     try:
@@ -313,7 +334,7 @@ def main():
             current_mapping = dict(zip(ALPHABET, random.sample(ALPHABET, 26)))
         
         mapping, score = simulated_annealing(
-            processed_ciphertext, bigram_scores, current_mapping
+            processed_ciphertext, bigram_scores, current_mapping, trigram_scores
         )
         
         if score > best_score:
