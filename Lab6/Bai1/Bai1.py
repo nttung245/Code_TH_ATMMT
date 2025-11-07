@@ -187,8 +187,8 @@ if __name__ == "__main__":
             print(f"  {i}. {file_path.name} ({file_size} bytes)")
     
     # Đặt tên file đầu vào và đầu ra
-    INPUT_FILE = "test_input.txt"  # Thay đổi nếu cần
-    OUTPUT_FILE = "plaintext_output.txt" # Thay đổi nếu cần
+    INPUT_FILE = "Bai1_ciphertext_input.txt"  # Thay đổi nếu cần
+    OUTPUT_FILE = "Bai1_plaintext_output.txt" # Thay đổi nếu cần
     
     print(f"\nChương trình bắt đầu phân tích file: {INPUT_FILE}")
     crack_caesar_cipher(INPUT_FILE, OUTPUT_FILE)
