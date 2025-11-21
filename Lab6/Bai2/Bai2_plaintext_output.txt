@@ -1,4 +1,36 @@
-Score/Log-Likelihood: -1684.3862
-Mapping (Cipher->Plain): a->v, b->k, c->j, d->a, e->m, f->c, g->d, h->e, i->x, j->q, k->h, l->o, m->z, n->b, o->s, p->w, q->l, r->y, s->u, t->f, u->n, v->r, w->t, x->i, y->p, z->g
+Score/Log-Likelihood: -1147.9900
+Mapping (Cipher->Plain): a->s, b->t, c->u, d->v, e->w, f->x, g->y, h->z, i->a, j->b, k->c, l->d, m->e, n->f, o->g, p->h, q->i, r->j, s->k, t->l, u->m, v->n, w->o, x->p, y->q, z->r
 
-WKH TXLFN EURZQ IRA MXPSV RYHU WKH ODCB GRJ. WKLV LV D VLPSOH VXEVWLWXWLRQ FLSKHU WKDW UHSODFHV HDFK OHWWHU ZLWK DQRWKHU OHWWHU. WKH FLSKHU LV EDVHG RQ D ILAHG VXEVWLWXWLRQ WDEOH ZKHUH HDFK OHWWHU RI WKH DOSKDEHW LV UHSODFHG EB DQRWKHU OHWWHU. WKLV WBSH RI FLSKHU FDQ EH EURNHQ EB IUHTXHQFB DQDOBVLV DQG RWKHU FULSWDQDOBVLV WHFKQLTXHV.
+we are on the cusp of a revolution in application architecture. according to idc, by
+2022, 90% of all new applications will be based on microservices architectures. as
+with devops, adopting microservices improves agility and flexibility, enabling enterprises to bring their products and services to market faster.
+
+many enterprises are thinking about migrating their existing apps to microservices
+based architectures. but there are many critical questions to ask first. how do you rearchitect an existing system without having to stop all other work on it? how big should a microservice be? when might microservices be a bad idea? what are some of the migration patterns you could adopt when splitting up a monolith?
+monolith to microservices answers those questions and more. it’s a must-have for
+application developers and architects, as well as devops engineers. not only does this
+book provide details about the implementation of microservices, it also sheds light on
+the challenges associated with a microservices architecture, and helps you understand
+if starting this journey is even right for you. sam newman, the author of the o’reilly bestseller building microservices, brings a
+wealth of experience to guide your path from monolith to microservices in a holistic
+fashion. he provides in-depth guidance in an incremental and logical manner, from
+planning to implementation and beyond—how best to manage the growing pains as
+you scale your microservices. nginx can help enable you to achieve enterprise grade traffic management for your microservices-based applications. nginx is widely used to manage traffic among microservices, with more than 250 users running more than 3 million nginx
+instances in production microservices environments. nginx is also the most popular ingress controller for kubernetes (a container orchestration platform used to deploy and operate microservices), running in 64% of all kubernetes environments. additionally, nginx supports openshift, a container application platform from red hat.
+as you embrace microservices, nginx enables you to achieve enterprise grade traffic management for your microservices-based applications. we sincerely hope you
+enjoy this book as you migrate your monolithic applications to distributed applications based on microservices.
+this book is designed as a deep dive into how you think about, and execute, breaking
+apart existing systems into a microservice architecture. we will touch on many topics
+related to microservice architecture, but the focus is on the decomposition side of
+things. for a more general guide to microservice architectures, my previous book
+building microservices would be a good place to start. in fact, i strongly recommend
+that you consider that book to be a companion to this one. chapter 1 contains an overview of what microservices are, and explores further the ideas that led us to these sorts of architectures. it should work well for people who are new to microservices, but i also strongly urge those of you with more experience to not skip this chapter. i feel that in the flurry of technology, some of the important core ideas of microservices often get missed: these are concepts that the book will return to again and again.
+understanding more about microservices is good, but knowing if they are right for
+you is something else. in chapter 2, i walk you through how to go about assessing
+whether or not microservices are right for you, and also give you some really important guidelines for how to manage a transition from a monolith to a microservice architecture. here we’ll touch on everything from domain-driven design to organizational change models—vital underpinnings that will stand you in good stead even if you decide not to adopt a microservice architecture.
+in chapters 3 and 4 we dive deeper into the technical aspects associated with decomposing a monolith, exploring real-world examples and extracting out migration patterns. chapter 3 focuses on application decomposition aspects, where chapter 4 is a deep dive on data issues. if you really want to move from a monolithic system to a microservice architecture, we’ll need to pull some databases apart!
+finally, chapter 5 looks at the sorts of challenges you will face as your microservice
+architecture grows. these systems can offer huge benefits, but they come with a lot of
+complexity and problems you won’t have had to face before. this chapter is my attempt at helping you spot these problems as they start to occur, and at offering ways to deal with the growing pains associated with microservices.
+this book is here to help you get your job done. in general, if example code is offered
+with this book, you may use it in your programs and documentation. you do not need to contact us for permission unless you’re reproducing a significant portion of the code. for example, writing a program that uses several chunks of code from this book does not require permission. selling or distributing examples from o’reilly books does require permission. answering a question by citing this book and quoting example code does not require permission. incorporating a significant amount of example code from this book into your product’s documentation does require permission.
